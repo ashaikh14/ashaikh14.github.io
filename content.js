@@ -475,16 +475,16 @@ window.SITE = {
       "label": "Awards"
     },
     {
-      "href": "#artwork",
-      "label": "Artwork"
-    },
-    {
       "href": "#nonprofits",
       "label": "Nonprofits"
     },
     {
       "href": "#volunteering",
       "label": "Volunteering"
+    },
+    {
+      "href": "#artwork",
+      "label": "Artwork"
     }
   ],
   "photography": [
