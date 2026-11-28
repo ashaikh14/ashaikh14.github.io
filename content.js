@@ -29,7 +29,7 @@ window.SITE = {
   "about": {
     "label": "About Me",
     "headlineHtml": "Curious about the places where<br><em>clinical care, advocacy &amp; science</em> meet",
-    "photo": "artwork/profile.png?v=2",
+    "photo": "artwork/profile-2026.png",
     "photoAlt": "Afya Shaikh",
     "paragraphs": [
       "Hi, I’m Afya! I’m a student at Burlington High School interested in clinical work, medicine, science, and advocacy — and in how those areas can come together to support healthier, more equitable communities.",
