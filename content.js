@@ -486,5 +486,61 @@ window.SITE = {
       "href": "#volunteering",
       "label": "Volunteering"
     }
-  ]
+  ],
+  "photography": [
+    {
+      "src": "artwork/photos/01-crimson-rose.jpg",
+      "title": "01 — Crimson Rose",
+      "alt": "Deep red rose against a black background"
+    },
+    {
+      "src": "artwork/photos/02-prudential-moon.jpg",
+      "title": "02 — Prudential Moon",
+      "alt": "Prudential Tower rooftop with a full moon at night"
+    },
+    {
+      "src": "artwork/photos/03-aurora-night.jpg",
+      "title": "03 — Aurora Night",
+      "alt": "Northern lights over apartment rooftops"
+    },
+    {
+      "src": "artwork/photos/04-tasbih-hands.jpg",
+      "title": "04 — Tasbih",
+      "alt": "Two hands holding prayer beads against black"
+    },
+    {
+      "src": "artwork/photos/05-white-sands.jpg",
+      "title": "05 — White Sands",
+      "alt": "Lone figure on white sand dunes under blue sky"
+    },
+    {
+      "src": "artwork/photos/06-reaching-smoke.jpg",
+      "title": "06 — Reaching",
+      "alt": "Hand reaching into smoke against black"
+    },
+    {
+      "src": "artwork/photos/07-cappadocia-balloons.jpg",
+      "title": "07 — Cappadocia",
+      "alt": "Hot air balloons over Cappadocia at sunrise"
+    },
+    {
+      "src": "artwork/photos/08-palace-geometry.jpg",
+      "title": "08 — Palace Geometry",
+      "alt": "Ornate palace interior framed by geometric glass"
+    },
+    {
+      "src": "artwork/photos/09-alpine-twilight.jpg",
+      "title": "09 — Alpine Twilight",
+      "alt": "Snow-covered mountains at dawn from above"
+    },
+    {
+      "src": "artwork/photos/10-canopy-umbrellas.jpg",
+      "title": "10 — Canopy",
+      "alt": "Looking up at architectural umbrellas against blue sky"
+    }
+  ],
+  "artworkLabel": "Paintings",
+  "photographyLabel": "Photography",
+  "artworkIntro": "A selection of original paintings.",
+  "photographyIntro": "Selected photographs — smaller studies alongside the paintings."
 };

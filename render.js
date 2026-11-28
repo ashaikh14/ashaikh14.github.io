@@ -262,39 +262,65 @@
       .join('')
   );
 
-  /* ---- Artwork (optional) ---- */
+  /* ---- Artwork + Photography (optional) ---- */
+  function artButton(a, i, gallery) {
+    var cls = 'art-item' + (a.feature ? ' feature' : '') + (a.tall ? ' tall' : '');
+    return (
+      '<button type="button" class="' +
+      cls +
+      '" data-gallery="' +
+      gallery +
+      '" data-art="' +
+      i +
+      '" aria-label="View ' +
+      esc(a.title || 'artwork') +
+      '">' +
+      '<img src="' +
+      esc(a.src) +
+      '" alt="' +
+      esc(a.alt || a.title || '') +
+      '" loading="lazy">' +
+      '<div class="art-meta"><span>' +
+      esc(a.title || '') +
+      '</span></div></button>'
+    );
+  }
+
   var artSection = el('artwork');
   var artDivider = el('artwork-divider');
-  if (!S.artwork || !S.artwork.length) {
+  var hasPaintings = S.artwork && S.artwork.length;
+  var hasPhotos = S.photography && S.photography.length;
+  if (!hasPaintings && !hasPhotos) {
     if (artSection) artSection.hidden = true;
     if (artDivider) artDivider.hidden = true;
   } else {
     if (artSection) artSection.hidden = false;
     if (artDivider) artDivider.hidden = false;
+    if (S.artworkIntro) setHTML('artwork-intro', esc(S.artworkIntro));
+    if (S.artworkLabel) setHTML('paintings-label', esc(S.artworkLabel));
+    if (S.photographyLabel) setHTML('photography-label', esc(S.photographyLabel));
+    if (S.photographyIntro) setHTML('photography-intro', esc(S.photographyIntro));
+
+    var paintingsHead = el('paintings-label');
+    var photoHead = el('photography-label');
+    var photoIntro = el('photography-intro');
+    var photoGal = el('photo-gallery');
+    if (paintingsHead) paintingsHead.hidden = !hasPaintings;
+    if (photoHead) photoHead.hidden = !hasPhotos;
+    if (photoIntro) photoIntro.hidden = !hasPhotos;
+    if (photoGal) photoGal.hidden = !hasPhotos;
+
     setHTML(
       'art-gallery',
-      S.artwork
-        .map(function (a, i) {
-          var cls = 'art-item' + (a.feature ? ' feature' : '') + (a.tall ? ' tall' : '');
-          return (
-            '<button type="button" class="' +
-            cls +
-            '" data-art="' +
-            i +
-            '" aria-label="View artwork ' +
-            (i + 1) +
-            '">' +
-            '<img src="' +
-            esc(a.src) +
-            '" alt="' +
-            esc(a.alt || a.title || '') +
-            '" loading="lazy">' +
-            '<div class="art-meta"><span>' +
-            esc(a.title || '') +
-            '</span></div></button>'
-          );
-        })
-        .join('')
+      hasPaintings
+        ? S.artwork.map(function (a, i) { return artButton(a, i, 'paintings'); }).join('')
+        : ''
+    );
+    setHTML(
+      'photo-gallery',
+      hasPhotos
+        ? S.photography.map(function (a, i) { return artButton(a, i, 'photos'); }).join('')
+        : ''
     );
   }
 
@@ -410,18 +436,18 @@
     if (e.key === 'Escape') closeWriting();
   });
 
-  /* ---- Artwork lightbox (only if items exist) ---- */
-  if (S.artwork && S.artwork.length) {
-    var arts = Array.prototype.slice.call(document.querySelectorAll('.art-item[data-art]'));
+  /* ---- Artwork lightbox (paintings + photography) ---- */
+  if (hasPaintings || hasPhotos) {
     var lb = el('art-lightbox');
     var img = el('art-lightbox-img');
     var cap = el('art-lightbox-caption');
+    var active = [];
     var idx = 0;
     function openAt(i) {
-      if (!arts.length || !lb) return;
-      idx = (i + arts.length) % arts.length;
-      var thumb = arts[idx].querySelector('img');
-      var meta = arts[idx].querySelector('.art-meta span');
+      if (!active.length || !lb) return;
+      idx = (i + active.length) % active.length;
+      var thumb = active[idx].querySelector('img');
+      var meta = active[idx].querySelector('.art-meta span');
       img.src = thumb.src;
       img.alt = thumb.alt;
       cap.textContent = meta ? meta.textContent : '';
@@ -439,8 +465,12 @@
         if (!lb.classList.contains('open')) lb.hidden = true;
       }, 300);
     }
-    arts.forEach(function (a) {
+    document.querySelectorAll('.art-item[data-art]').forEach(function (a) {
       a.addEventListener('click', function () {
+        var gallery = a.getAttribute('data-gallery') || 'paintings';
+        active = Array.prototype.slice.call(
+          document.querySelectorAll('.art-item[data-gallery="' + gallery + '"]')
+        );
         openAt(+a.getAttribute('data-art'));
       });
     });

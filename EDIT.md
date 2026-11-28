@@ -9,24 +9,24 @@ All text and listings live in **`content.js`**.
 
 ## Artwork
 
-Gallery images live in `artwork/web/` with descriptive filenames:
+### Paintings (`artwork/web/`)
+Update the `artwork` array in `content.js`.
 
-| File | Painting |
-|------|----------|
-| `01-cascade-waterfall.jpg` | Waterfall with blossoms |
-| `02-purple-bouquet.jpg` | Purple flowers in blue vase |
-| `03-ocean-breakers.jpg` | Waves on sandy shore |
-| `04-abstract-horizon.jpg` | Abstract blue/magenta horizon |
-| `05-mountain-river.jpg` | River rapids & mountains |
-| `06-coastal-shoreline.jpg` | Coastline with yellow flowers |
-| `07-winter-cabin.jpg` | Snowy cabin at sunset |
-| `08-koi-fish.jpg` | Koi fish |
-| `09-coral-reef.jpg` | Coral reef & plastic |
-| `10-red-roses.jpg` | Red roses, blue sky |
-| `11-autumn-reflection.jpg` | Autumn tree reflection |
-| `12-golden-tide.jpg` | Ocean sunset |
+### Photography (`artwork/photos/`)
+Update the `photography` array in `content.js`. Photos render smaller than paintings.
 
-To add or change a piece, put the image in `artwork/web/` and update the `artwork` array in `content.js`.
+| File | Photo |
+|------|-------|
+| `01-crimson-rose.jpg` | Red rose on black |
+| `02-prudential-moon.jpg` | Prudential + moon |
+| `03-aurora-night.jpg` | Aurora over rooftops |
+| `04-tasbih-hands.jpg` | Prayer beads |
+| `05-white-sands.jpg` | White sand dunes |
+| `06-reaching-smoke.jpg` | Hand reaching into smoke |
+| `07-cappadocia-balloons.jpg` | Hot air balloons |
+| `08-palace-geometry.jpg` | Palace interior |
+| `09-alpine-twilight.jpg` | Snow mountains |
+| `10-canopy-umbrellas.jpg` | Looking up at canopies |
 
 ## Files
 

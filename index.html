@@ -229,6 +229,20 @@ footer p{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(-
 .art-item .art-meta{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.1rem .95rem;background:linear-gradient(to top,rgba(6,6,8,.72),transparent);opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;pointer-events:none;}
 body.day-mode .art-item .art-meta{background:linear-gradient(to top,rgba(10,10,12,.55),transparent);}
 .art-item:hover .art-meta{opacity:1;transform:translateY(0);}
+.photo-intro{margin-top:.35rem;margin-bottom:1.2rem;font-size:.9rem;color:rgba(var(--text-rgb),.62);max-width:520px;}
+.photo-gallery{column-count:4;column-gap:.7rem;max-width:780px;}
+.photo-gallery .art-item{margin:0 0 .7rem;}
+@media(max-width:900px){
+  .photo-gallery{column-count:3;max-width:100%;}
+}
+@media(max-width:640px){
+  .photo-gallery{column-count:2;column-gap:.55rem;}
+  .photo-gallery .art-item{margin-bottom:.55rem;}
+}
+@media(max-width:420px){
+  .photo-gallery{column-count:2;}
+}
+
 .art-meta span{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;}
 .art-lightbox{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:2.5rem;background:rgba(6,6,8,.88);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;}
 .art-lightbox.open{opacity:1;visibility:visible;}
@@ -312,8 +326,8 @@ body.nav-open{overflow:hidden;}
 }
 @media(max-width:480px){
   section{padding:3.5rem 1.15rem;}
-  .hero-bottom{padding:0 1.15rem 5.5rem;}
-  .scroll-hint{bottom:max(1rem, env(safe-area-inset-bottom));}
+  .hero-bottom{padding:0 1.15rem 0;}
+  .scroll-hint{margin:1.75rem auto max(1.25rem, env(safe-area-inset-bottom));}
   .about-headline{font-size:1.55rem;}
   .card-title{font-size:1.05rem;}
 }
@@ -446,8 +460,12 @@ body.nav-open{overflow:hidden;}
 
 <section id="artwork" hidden>
   <div class="section-label reveal">Artwork</div>
-  <p class="art-intro reveal">A selection of original paintings.</p>
+  <p class="art-intro reveal" id="artwork-intro">A selection of original paintings.</p>
+  <div class="pub-section-head reveal" id="paintings-label">Paintings</div>
   <div class="art-gallery reveal" id="art-gallery"></div>
+  <div class="pub-section-head reveal" id="photography-label" style="margin-top:2.8rem;">Photography</div>
+  <p class="art-intro photo-intro reveal" id="photography-intro"></p>
+  <div class="photo-gallery reveal" id="photo-gallery"></div>
 </section>
 
 <div class="divider"></div>
@@ -776,47 +794,6 @@ var BD = {"v":[[0.0,0.4472,0.0],[0.0,0.4418,0.1496],[0.0,0.4261,0.287],[0.0,0.40
   },{passive:true});
 })();
 </script>
-<script>
-(function(){
-  var items=[].slice.call(document.querySelectorAll('.art-item'));
-  if(!items.length)return;
-  var lb=document.getElementById('art-lightbox');
-  var img=document.getElementById('art-lightbox-img');
-  var cap=document.getElementById('art-lightbox-caption');
-  var idx=0;
-  function openAt(i){
-    idx=(i+items.length)%items.length;
-    var el=items[idx];
-    var thumb=el.querySelector('img');
-    var meta=el.querySelector('.art-meta span');
-    img.src=thumb.src;img.alt=thumb.alt;
-    cap.textContent=meta?meta.textContent.trim():'';
-    lb.hidden=false;
-    requestAnimationFrame(function(){lb.classList.add('open');});
-    document.body.style.overflow='hidden';
-  }
-  function close(){
-    lb.classList.remove('open');
-    document.body.style.overflow='';
-    setTimeout(function(){if(!lb.classList.contains('open'))lb.hidden=true;},350);
-  }
-  items.forEach(function(el){
-    el.addEventListener('click',function(){openAt(+el.getAttribute('data-art'));});
-  });
-  document.getElementById('art-close').addEventListener('click',close);
-  document.getElementById('art-prev').addEventListener('click',function(e){e.stopPropagation();openAt(idx-1);});
-  document.getElementById('art-next').addEventListener('click',function(e){e.stopPropagation();openAt(idx+1);});
-  lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close();
-    if(e.key==='ArrowLeft')openAt(idx-1);
-    if(e.key==='ArrowRight')openAt(idx+1);
-  });
-})();
-</script>
-
-
 <script>
 (function(){
   var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
